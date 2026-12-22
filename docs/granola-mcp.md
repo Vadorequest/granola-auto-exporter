@@ -62,6 +62,7 @@ Alice Exemple (alice@example.com), Bob Exemple (bob@example.com)
 - **`updated_at` est fourni** pour chaque réunion.
 - Un attribut absent prend la valeur annoncée par `omitted_meeting_defaults`.
 - `status="empty"` : note sans contenu ni résumé.
+- `summary_status="pending"` : le résumé n'est pas encore prêt, par exemple pendant la réunion.
 - `captured_by_me="false"` : note prise par quelqu'un d'autre et accessible dans le workspace.
 - Plusieurs captures d'un même événement sont regroupées : une seule est listée, les autres figurent
   dans `<duplicate_recordings>`, dont le contenu contient aussi une balise `<meeting id=... other_ids=...>`
@@ -96,11 +97,12 @@ Mes notes
 - `<private_notes status="empty" />` : pas de notes ; `status="not_included"` : note d'une autre personne.
 - `<summary status="empty">` : pas de résumé. Le texte de la balise est alors un message de Granola,
   pas un contenu à exporter.
+- `in_progress="true"` : réunion en cours. Les sections `summary` et `private_notes` sont alors absentes.
 - Les réunions ne reviennent pas dans l'ordre demandé.
 - Au-delà d'une certaine taille de réponse (35 à 80 Ko annoncés), les réunions en trop sont signalées dans
   `omitted_meetings` et doivent être redemandées. Non observé jusqu'à 41 Ko.
 
-## Encore inconnu
+## Ce qui fait avancer `updated_at`
 
-- Quelles actions font avancer `updated_at` (la documentation cite le résumé et le contenu ; le cas d'un
-  simple renommage n'est pas précisé).
+- Vérifié : modifier le résumé ou le titre dans l'application Granola.
+- Non vérifié : modifier uniquement les notes privées ou les participants. La relecture tournante couvre ces cas.

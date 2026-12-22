@@ -21,6 +21,8 @@ class Note:
     private_notes: str = ""
     attendees: str = "Alice Exemple (note creator) from Acme (alice@example.com), Bob (bob@example.com)"
     captured_by_me: bool = True
+    in_progress: bool = False
+    listed_in_progress: bool = True  # La liste peut être en retard sur le détail.
 
 
 @dataclass
@@ -87,6 +89,8 @@ def _attributes(note: Note) -> str:
 
 def _listed(note: Note) -> str:
     status = "" if note.summary or note.private_notes else ' status="empty"'
+    if note.in_progress and note.listed_in_progress:
+        status = ' summary_status="pending"'
     owner = "" if note.captured_by_me else ' captured_by_me="false"'
     # Granola signale les captures en double avec une balise <meeting ... /> qui n'est pas une réunion.
     duplicates = '<duplicate_recordings>\n<meeting id="not_copie" other_ids="not_autre" />\n</duplicate_recordings>\n'
@@ -97,6 +101,8 @@ def detailed(note: Note) -> str:
     def section(name: str, value: str, empty: str) -> str:
         return f"<{name}>\n{html.escape(value, quote=False)}\n</{name}>" if value else empty
 
+    if note.in_progress:
+        return f'<meeting {_attributes(note)} in_progress="true">\n</meeting>'
     return "\n".join(
         [
             f"<meeting {_attributes(note)}>",

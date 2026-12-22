@@ -135,6 +135,17 @@ def test_pending_summary_then_ready(ws):
     assert ws.files() == ["Notes seules.md", NAME]
 
 
+@pytest.mark.parametrize("listed", [True, False])
+def test_meeting_in_progress_is_pending(ws, listed):
+    ws.granola.add("not_1", in_progress=True, listed_in_progress=listed)
+    ws.sync()
+    assert ws.files() == []
+    assert ws.state.meetings["not_1"].status == "pending_summary"
+    ws.granola.edit("not_1", in_progress=False)
+    ws.sync()
+    assert ws.files() == [NAME]
+
+
 @pytest.mark.parametrize("private_notes", ["", "Mes notes"])
 def test_empty_summary_never_overwrites(ws, private_notes):
     ws.granola.add("not_1", private_notes=private_notes)

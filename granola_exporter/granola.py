@@ -204,7 +204,7 @@ def parse_list(text: str) -> tuple[list[MeetingInfo], str | None]:
                     title=data.get("title", "").strip(),
                     date=datetime.fromisoformat(data["meeting_at"]),
                     updated_at=_optional_date(data.get("updated_at")),
-                    is_empty=data.get("status") == "empty",
+                    is_empty=data.get("status") == "empty" or _is_pending(data),
                     captured_by_me=data.get("captured_by_me") != "false",
                 )
             )
@@ -246,9 +246,11 @@ class _IncompleteMeeting(ValueError):
 def _parse_meeting(data: dict[str, str], body: str) -> Meeting:
     if _MEETING_START.search(body):
         raise _IncompleteMeeting("réponse tronquée")
-    summary_status, summary = _section(body, "summary")
-    notes_status, notes = _section(body, "private_notes")
-    if summary_status not in (None, "empty"):
+    # Tant que la réunion est en cours, Granola omet le résumé et parfois les notes. Ailleurs, c'est une réponse incomplète.
+    required = not _is_pending(data)
+    summary_status, summary = _section(body, "summary", required=required)
+    notes_status, notes = _section(body, "private_notes", required=required)
+    if summary_status not in (None, "empty", "pending"):
         raise _IncompleteMeeting("résumé partiel")
     if notes_status not in (None, "empty", "not_included"):
         raise _IncompleteMeeting("notes privées partielles")
@@ -278,6 +280,11 @@ def _section(body: str, name: str, *, required: bool = True) -> tuple[str | None
 def _split_attendees(text: str) -> tuple[str, ...]:
     """Sépare « Alice (a@example.com), Bob (b@example.com) » aux virgules hors parenthèses."""
     return tuple(part.strip() for part in re.split(r",\s+(?![^()]*\))", text.strip()) if part.strip())
+
+
+def _is_pending(data: dict[str, str]) -> bool:
+    """Réunion en cours, ou dont le résumé n'est pas encore généré."""
+    return data.get("in_progress") == "true" or data.get("summary_status") == "pending"
 
 
 def _attributes(text: str) -> dict[str, str]:
