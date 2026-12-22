@@ -111,7 +111,8 @@ Exemple de note
 Ne modifiez pas `granola_id` : il permet de retrouver le fichier d'une réunion.
 
 `granola_url` ouvre la note sur le site de Granola, avec votre compte. Ce lien ne partage pas la note. Il est aussi
-ajouté aux fichiers exportés par une version précédente. Ce que Granola affiche après 30 jours dépend de votre plan.
+ajouté aux fichiers exportés par une version précédente. Son
+fonctionnement après 30 jours en plan gratuit n'a pas été vérifié.
 
 ## Données et confidentialité
 
