@@ -1,0 +1,28 @@
+# Configuration de granola-auto-exporter.
+#
+# Le plus simple est de laisser la commande « setup » créer config.toml :
+#   ./granola-exporter setup --destination "~/Documents/Granola" --interval 60
+# Vous pouvez aussi copier ce fichier sous le nom config.toml et le modifier.
+# config.toml est propre à votre machine : Git l'ignore.
+
+# Dossier où écrire les fichiers Markdown. Les espaces et les points sont acceptés, « ~ » aussi.
+destination_dir = "~/Documents/Granola"
+
+# Nombre de jours examinés à chaque passage. Le plan gratuit de Granola s'arrête à 30.
+lookback_days = 30
+
+# Fréquence de synchronisation, en minutes : 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30 ou 60.
+# Après un changement ici, relancez « ./granola-exporter install ».
+interval_minutes = 60
+
+# Ajouter vos notes privées à la fin des fichiers.
+include_private_notes = true
+
+# Exporter aussi les notes prises par d'autres personnes et accessibles dans votre workspace.
+include_shared_notes = true
+
+# Recréer un fichier exporté que vous avez supprimé.
+restore_missing = true
+
+# Niveau de détail du journal : DEBUG, INFO, WARNING ou ERROR.
+log_level = "INFO"

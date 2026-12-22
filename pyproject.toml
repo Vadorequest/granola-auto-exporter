@@ -1,0 +1,28 @@
+[project]
+name = "granola-auto-exporter"
+version = "1.0.0"
+description = "Exporte automatiquement les résumés de réunions Granola en fichiers Markdown"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.4,<3",
+  # Dernière version précompilée pour les Mac Intel ; les suivantes y exigeraient un compilateur Rust.
+  "cryptography<=48.0.1; platform_machine == 'x86_64'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Lance une commande : ./granola-exporter --help
+# Fonctionne depuis n'importe quel dossier, y compris à travers un lien symbolique.
+script="$0"
+while [ -L "$script" ]; do
+  target="$(readlink "$script")"
+  case "$target" in /*) script="$target" ;; *) script="$(dirname "$script")/$target" ;; esac
+done
+project="$(cd "$(dirname "$script")" && pwd)"
+
+if [ ! -x "$project/.venv/bin/python" ]; then
+  echo "Le projet n'est pas encore installé. Lancez : \"$project/install.sh\"" >&2
+  exit 1
+fi
+PYTHONPATH="$project" exec "$project/.venv/bin/python" -m granola_exporter "$@"
