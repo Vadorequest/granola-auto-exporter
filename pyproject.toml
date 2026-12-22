@@ -3,6 +3,7 @@ name = "granola-auto-exporter"
 version = "1.0.0"
 description = "Exporte automatiquement les résumés de réunions Granola en fichiers Markdown"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
   "mcp>=2.4,<3",

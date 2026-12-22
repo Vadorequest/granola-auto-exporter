@@ -190,3 +190,7 @@ l'écriture (`sync.py`, `files.py`). Le format des réponses de Granola est déc
 Récupérer les transcripts depuis les fichiers locaux de Granola est une piste, **pas une fonction du projet**. Deux
 points sont à vérifier avant tout développement : la faisabilité technique, car ce cache est chiffré dans les versions
 récentes, et la compatibilité avec les conditions d'utilisation de Granola.
+
+## Licence
+
+[MIT](LICENSE)
