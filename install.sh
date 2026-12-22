@@ -36,4 +36,4 @@ else
 fi
 
 echo "Installation terminée. Étape suivante :"
-echo '  ./granola-exporter setup --destination "~/Documents/Granola" --interval 60'
+echo '  ./granola-exporter setup --destination "~/Granola" --interval 60'

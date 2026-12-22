@@ -18,7 +18,7 @@ EXAMPLE = paths.CONFIG_EXAMPLE.read_text(encoding="utf-8")
 
 def test_example_config_is_valid():
     parsed = config.parse(EXAMPLE)
-    assert parsed == config.Config(destination_dir=Path.home() / "Documents/Granola")
+    assert parsed == config.Config(destination_dir=Path.home() / "Granola")
 
 
 @pytest.mark.parametrize(

@@ -168,7 +168,7 @@ restent en place. Vous pouvez aussi révoquer l'accès « Granola Auto Exporter 
 - Granola fait évoluer son serveur MCP : une mise à jour du projet peut devenir nécessaire.
 - La documentation de Granola conseille son API payante pour les scripts et automatisations. Ce projet utilise le
   serveur MCP, avec votre propre connexion et dans les limites annoncées. Vérifiez que cela convient à votre usage au
-  regard des [conditions de Granola](https://www.granola.ai/legal/terms).
+  regard des [conditions de Granola](https://docs.granola.ai/help-center/policies/terms-of-service/application-terms-of-service).
 
 ## Développement
 
