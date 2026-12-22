@@ -246,7 +246,7 @@ class _IncompleteMeeting(ValueError):
 def _parse_meeting(data: dict[str, str], body: str) -> Meeting:
     if _MEETING_START.search(body):
         raise _IncompleteMeeting("réponse tronquée")
-    # Tant que la réunion est en cours, Granola omet le résumé et parfois les notes. Ailleurs, c'est une réponse incomplète.
+    # Granola omet ces sections tant que la réunion est en cours. Sinon, leur absence trahit une réponse incomplète.
     required = not _is_pending(data)
     summary_status, summary = _section(body, "summary", required=required)
     notes_status, notes = _section(body, "private_notes", required=required)
