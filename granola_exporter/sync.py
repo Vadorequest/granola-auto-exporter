@@ -60,7 +60,7 @@ class Sync:
     def run(self, *, dry_run: bool = False) -> Report:
         folder = self.config.destination_dir
         check_destination(folder, writable=not dry_run)
-        self._reconcile()
+        self._reconcile(dry_run=dry_run)
 
         since = self.clock() - timedelta(days=self.config.lookback_days)
         listed = [
@@ -242,7 +242,7 @@ class Sync:
     def _known_filenames(self) -> list[str]:
         return [e.filename for e in self.state.meetings.values() if e.filename]
 
-    def _reconcile(self) -> None:
+    def _reconcile(self, *, dry_run: bool) -> None:
         """Rattache à la base les fichiers déjà exportés, grâce à leur identifiant, pour ne pas créer de doublon.
 
         Utile si la base a été perdue, ou si l'utilisateur a renommé un fichier.
@@ -260,6 +260,21 @@ class Sync:
                 )
             elif self._is_missing(entry):
                 entry.filename = exported.filename
+            if not exported.has_url:
+                self._add_url(meeting_id, exported.filename, dry_run=dry_run)
+
+    def _add_url(self, meeting_id: str, filename: str, *, dry_run: bool) -> None:
+        """Complète un fichier exporté avant l'ajout du lien Granola, même sorti de la fenêtre de 30 jours."""
+        if not dry_run:
+            try:
+                before, after = files.add_url(self.config.destination_dir / filename, meeting_id)
+            except (OSError, UnicodeDecodeError) as exc:
+                log.warning("Lien Granola non ajouté (%s) : %s", meeting_id, type(exc).__name__)
+                return
+            entry = self.state.meetings[meeting_id]
+            if entry.file_sha256 == before:  # Sinon, le fichier reste considéré comme modifié localement.
+                entry.file_sha256 = after
+        self.report.add("lien ajouté" if not dry_run else "lien à ajouter", filename)
 
     def _plan(self, listed: list[MeetingInfo], to_read: list[MeetingInfo]) -> None:
         """Prévoit les écritures sans lire le contenu, pour ne pas entamer le quota."""

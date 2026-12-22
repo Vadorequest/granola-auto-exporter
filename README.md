@@ -91,6 +91,7 @@ Exemple de fichier :
 ```markdown
 ---
 granola_id: "not_AbCdEf12345678"
+granola_url: "https://notes.granola.ai/d/not_AbCdEf12345678"
 title: "Point hebdo équipe"
 date: 2026-01-05T09:00:00+01:00
 attendees:
@@ -108,6 +109,9 @@ Exemple de note
 ```
 
 Ne modifiez pas `granola_id` : il permet de retrouver le fichier d'une réunion.
+
+`granola_url` ouvre la note sur le site de Granola, avec votre compte. Ce lien ne partage pas la note. Il est aussi
+ajouté aux fichiers exportés par une version précédente. Ce que Granola affiche après 30 jours dépend de votre plan.
 
 ## Données et confidentialité
 

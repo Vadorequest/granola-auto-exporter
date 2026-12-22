@@ -64,12 +64,18 @@ class Names:
 # --- Contenu -----------------------------------------------------------------------------------
 
 
+def meeting_url(meeting_id: str) -> str:
+    """Page web de la réunion, selon le modèle donné par Granola (voir docs/granola-mcp.md)."""
+    return f"https://notes.granola.ai/d/{meeting_id}"
+
+
 def render(meeting: Meeting, *, exported_at: str, include_private_notes: bool) -> str:
     # Une chaîne JSON est aussi une chaîne YAML valide : pas besoin de dépendance supplémentaire.
     def quote(text: str) -> str:
         return json.dumps(text, ensure_ascii=False)
 
-    lines = ["---", f"granola_id: {quote(meeting.id)}", f"title: {quote(meeting.title)}"]
+    lines = ["---", f"granola_id: {quote(meeting.id)}", f"granola_url: {quote(meeting_url(meeting.id))}"]
+    lines.append(f"title: {quote(meeting.title)}")
     lines.append(f"date: {meeting.date.isoformat()}")
     lines.append("attendees:" if meeting.attendees else "attendees: []")
     lines += [f"  - {quote(attendee)}" for attendee in meeting.attendees]
@@ -85,6 +91,7 @@ class ExportedFile:
     title: str
     date: str
     exported_at: str
+    has_url: bool = True
 
 
 def scan(directory: Path) -> dict[str, ExportedFile]:
@@ -102,11 +109,20 @@ def scan(directory: Path) -> dict[str, ExportedFile]:
                 title=json.loads(header["title"]),
                 date=datetime.fromisoformat(header["date"]).isoformat(),
                 exported_at=datetime.fromisoformat(header["exported_at"]).isoformat(),
+                has_url="granola_url" in header,
             )
             found.setdefault(json.loads(header["granola_id"]), exported)
         except (OSError, ValueError, KeyError):
             continue  # Un fichier de l'utilisateur, pas un export.
     return found
+
+
+def add_url(path: Path, meeting_id: str) -> tuple[str, str]:
+    """Ajoute le lien Granola à un ancien export, sans toucher au reste. Renvoie les empreintes avant et après."""
+    before = path.read_bytes()
+    line = f'granola_url: "{meeting_url(meeting_id)}"'.encode()
+    after = re.sub(rb"(?m)^(granola_id: [^\r\n]*)(\r?\n)", lambda m: m[1] + m[2] + line + m[2], before, count=1)
+    return sha256(before), write_atomic(path, after.decode("utf-8"))
 
 
 def _read_header(path: Path) -> dict[str, str]:

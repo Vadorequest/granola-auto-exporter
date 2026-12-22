@@ -94,6 +94,9 @@ Mes notes
 </meetings_data>
 ```
 
+- `url` : page web de la note, `https://notes.granola.ai/d/{id}?utm_source=mcp`. `search_meetings` donne le même modèle
+  dans `url_template`. Les liens de partage `https://notes.granola.ai/t/{uuid}`, créés par « Copy link » dans
+  l'application, sont différents : aucun outil de lecture observé ne les renvoie.
 - `<private_notes status="empty" />` : pas de notes ; `status="not_included"` : note d'une autre personne.
 - `<summary status="empty">` : pas de résumé. Le texte de la balise est alors un message de Granola,
   pas un contenu à exporter.

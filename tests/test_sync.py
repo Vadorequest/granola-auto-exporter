@@ -6,6 +6,7 @@ from datetime import timedelta
 
 import pytest
 
+from granola_exporter import files
 from granola_exporter.errors import DestinationError, SourceError
 from tests.fake_granola import NOW, Note, detailed
 
@@ -18,6 +19,7 @@ def test_new_meeting(ws):
     assert ws.files() == [NAME]
     header, body = ws.read(NAME).split("---\n\n", 1)
     assert 'granola_id: "not_1"' in header
+    assert 'granola_url: "https://notes.granola.ai/d/not_1"' in header
     assert 'title: "Point hebdo équipe"' in header
     assert "date: 2026-01-19T12:00:00+01:00" in header
     assert '  - "Alice Exemple (note creator) from Acme (alice@example.com)"\n  - "Bob (bob@example.com)"' in header
@@ -279,6 +281,38 @@ def test_file_renamed_by_user_is_followed(ws):
     ws.sync()
     assert ws.files() == ["Mon nom.md"]
     assert "Nouveau" in ws.read("Mon nom.md")
+
+
+def test_url_is_added_to_older_exports_without_losing_anything(ws):
+    for i, title in enumerate(["Intacte", "Modifiée", "Ancienne"]):
+        ws.granola.add(f"not_{i}", title=title)
+    ws.sync()
+    expected = {name: ws.read(name) for name in ws.files()}
+    current = ws.state
+    for entry in current.meetings.values():  # Remet les fichiers dans leur format d'origine, sans lien.
+        path = ws.folder / entry.filename
+        text = "".join(x for x in path.read_text().splitlines(True) if not x.startswith("granola_url:"))
+        entry.file_sha256 = files.write_atomic(path, text)
+    current.save(ws.state_file)
+    with (ws.folder / "Modifiée.md").open("a") as file:
+        file.write("Mon ajout\n")
+    del ws.granola.notes["not_2"]  # Sortie de la fenêtre de 30 jours
+
+    before = ws.snapshot()
+    assert ws.sync(dry_run=True).counts["lien à ajouter"] == 3
+    assert ws.snapshot() == before
+    ws.sync()
+    expected["Modifiée.md"] += "Mon ajout\n"
+    assert {name: ws.read(name) for name in ws.files()} == expected
+    before = ws.snapshot()
+    ws.sync()
+    assert ws.snapshot() == before
+
+    ws.granola.edit("not_0", summary="Nouveau")
+    ws.granola.edit("not_1", summary="Nouveau")
+    ws.sync()
+    assert [n for n in ws.files() if "modifié localement" in n] == [n for n in ws.files() if n.startswith("Modifiée (")]
+    assert len(ws.files()) == 4  # Seul le fichier retouché à la main a une copie de sauvegarde.
 
 
 def test_shared_notes_can_be_excluded(ws):
