@@ -7,11 +7,10 @@ Projet indépendant, sans lien avec Granola.
 
 ## Installer avec une IA
 
-Ouvrez un assistant capable d'exécuter des commandes sur votre Mac, comme Claude Code, et donnez-lui ce message en
-remplaçant l'adresse du dépôt :
+Ouvrez un assistant capable d'exécuter des commandes sur votre Mac, comme Claude Code, et donnez-lui ce message :
 
 ```text
-Installe granola-auto-exporter sur mon Mac depuis ADRESSE_DU_DEPOT.
+Installe granola-auto-exporter sur mon Mac depuis https://github.com/Vadorequest/granola-auto-exporter.
 Suis le fichier AGENTS.md du dépôt. Je ne suis pas technique : demande-moi seulement
 dans quel dossier enregistrer mes réunions et à quelle fréquence les synchroniser.
 ```
@@ -24,9 +23,11 @@ Il faut un Mac, un compte Granola, et soit [uv](https://docs.astral.sh/uv/gettin
 Python 3.11 ou plus récent.
 
 Placez d'abord le projet dans un dossier définitif, car le lancement automatique y fait référence. Évitez Documents,
-Bureau et Téléchargements, que macOS protège. Puis, depuis le dossier du projet :
+Bureau et Téléchargements, que macOS protège. Par exemple :
 
 ```bash
+git clone https://github.com/Vadorequest/granola-auto-exporter.git ~/granola-auto-exporter
+cd ~/granola-auto-exporter
 ./install.sh
 ./granola-exporter setup --destination "~/Granola" --interval 60
 ./granola-exporter auth
