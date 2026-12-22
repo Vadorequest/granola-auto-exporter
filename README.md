@@ -166,9 +166,11 @@ restent en place. Vous pouvez aussi révoquer l'accès « Granola Auto Exporter 
 - Quand plusieurs personnes ont enregistré la même réunion, seule la note mise en avant par Granola est exportée.
 - Les pièces jointes et captures d'écran ne sont pas exportées.
 - Granola fait évoluer son serveur MCP : une mise à jour du projet peut devenir nécessaire.
-- La documentation de Granola conseille son API payante pour les scripts et automatisations. Ce projet utilise le
-  serveur MCP, avec votre propre connexion et dans les limites annoncées. Vérifiez que cela convient à votre usage au
-  regard des [conditions de Granola](https://docs.granola.ai/help-center/policies/terms-of-service/application-terms-of-service).
+- **Conditions d'utilisation de Granola : à vérifier selon votre usage.** Ce projet passe par le serveur MCP officiel,
+  ouvert à « d'autres outils, y compris les vôtres », avec votre propre connexion et dans les limites annoncées. Mais la
+  documentation conseille l'API payante pour les scripts et automatisations, et les
+  [conditions](https://docs.granola.ai/help-center/policies/terms-of-service/user-terms-of-service) interdisent
+  d'aspirer (« crawl », « scrape ») les données du service, même automatiquement. Granola n'a pas validé ce projet.
 
 ## Développement
 
